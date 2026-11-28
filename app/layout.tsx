@@ -8,8 +8,9 @@ const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-br
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
-  title: "Jentarasena.Mengabdi",
-  description: "Digital Hub Kelompok KKN Jentarasena.Mengabdi",
+  title: "Jentara Sena | PLK UNY Mengabdi",
+  description:
+    "Website kelompok pengabdian mahasiswa Universitas Negeri Yogyakarta: profil, program kerja, dokumentasi, dan transparansi kas.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

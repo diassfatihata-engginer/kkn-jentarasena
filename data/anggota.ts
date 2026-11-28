@@ -1,35 +1,70 @@
+// ============================================================
+// DATA ANGGOTA
+// Foto disimpan di public/anggota/ (contoh: "/anggota/diaz.jpg").
+// Kosongkan foto ("") bila belum ada, kartu akan menampilkan huruf awal.
+// Jangan tampilkan NIM, nomor HP, atau alamat rumah.
+// ============================================================
+
 export type Anggota = {
   nama: string;
-  prodi: string;
+  prodi: string; // kosongkan ("") bila belum ada datanya
   fakultas: string;
   jabatan: string;
-  keahlian: string[];
-  foto: string; // contoh: "/anggota/ketua.jpg", kosongkan "" bila belum ada
+  foto: string;
 };
 
 export const anggota: Anggota[] = [
   {
-    nama: "Nama Ketua",
+    nama: "Muhammad Diaz Fatihata Ulinuha",
     prodi: "Pendidikan Teknik Elektronika",
     fakultas: "Fakultas Teknik",
-    jabatan: "Ketua Kelompok",
-    keahlian: ["IoT", "Web", "Koordinasi"],
-    foto: "",
+    jabatan: "Ketua",
+    foto: "/anggota/diaz.jpg",
   },
   {
-    nama: "Nama Anggota 2",
-    prodi: "Ilmu Komunikasi",
-    fakultas: "FISIP",
-    jabatan: "Sekretaris",
-    keahlian: ["Menulis", "Humas"],
-    foto: "",
+    nama: "Muzakki Rizki Ardana",
+    prodi: "Pendidikan Teknik Elektronika",
+    fakultas: "Fakultas Teknik",
+    jabatan: "Wakil Ketua",
+    foto: "/anggota/muzakki.jpg",
   },
   {
-    nama: "Nama Anggota 3",
+    nama: "Faradia Nur Ramadhani",
+    prodi: "Pendidikan IPS",
+    fakultas: "FISHIPOL",
+    jabatan: "Bendahara",
+    foto: "/anggota/faradia.jpg",
+  },
+  {
+    nama: "Dwi Nur Halimah",
+    prodi: "Pendidikan Bahasa Daerah",
+    fakultas: "FBSB",
+    jabatan: "Humas",
+    foto: "/anggota/dwi.jpg",
+  },
+  {
+    nama: "Prisa Intan Nuraini",
+    prodi: "Pendidikan IPS",
+    fakultas: "FISHIPOL",
+    jabatan: "Logistik",
+    foto: "/anggota/prisa.jpg",
+  },
+  {
+    nama: "Ummi Muslimah",
     prodi: "Pendidikan Seni Rupa",
-    fakultas: "Fakultas Seni Budaya",
-    jabatan: "Divisi Kreatif",
-    keahlian: ["Desain", "Ilustrasi"],
-    foto: "",
+    fakultas: "FBSB",
+    jabatan: "PDD",
+    foto: "/anggota/ummi.jpg",
   },
+  {
+    nama: "Khansa Zahira Fajri",
+    prodi: "Pendidikan Seni Rupa",
+    fakultas: "FBSB",
+    jabatan: "PDD",
+    foto: "/anggota/khansa.jpg",
+  },
+  // Tiga anggota di bawah ini ada di daftar kas, tetapi datanya belum dikirim.
+  { nama: "Adit", prodi: "", fakultas: "", jabatan: "Anggota", foto: "" },
+  { nama: "David", prodi: "", fakultas: "", jabatan: "Anggota", foto: "" },
+  { nama: "Rahma", prodi: "", fakultas: "", jabatan: "Anggota", foto: "" },
 ];
