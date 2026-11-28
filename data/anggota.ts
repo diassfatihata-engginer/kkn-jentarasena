@@ -63,8 +63,25 @@ export const anggota: Anggota[] = [
     jabatan: "PDD",
     foto: "/anggota/khansa.jpg",
   },
-  // Tiga anggota di bawah ini ada di daftar kas, tetapi datanya belum dikirim.
-  { nama: "Adit", prodi: "", fakultas: "", jabatan: "Anggota", foto: "" },
-  { nama: "David", prodi: "", fakultas: "", jabatan: "Anggota", foto: "" },
-  { nama: "Rahma", prodi: "", fakultas: "", jabatan: "Anggota", foto: "" },
+  {
+    nama: "Estu Aditya Pratama",
+    prodi: "Pendidikan Bahasa Daerah",
+    fakultas: "FBSB",
+    jabatan: "Humas",
+    foto: "/anggota/estu.jpg",
+  },
+  {
+    nama: "David Andriawan",
+    prodi: "Pendidikan Geografi",
+    fakultas: "FISHIPOL",
+    jabatan: "Logistik",
+    foto: "/anggota/david.jpg",
+  },
+  {
+    nama: "Ade Rahma Inayah",
+    prodi: "Pendidikan Geografi",
+    fakultas: "FISHIPOL",
+    jabatan: "Sekretaris",
+    foto: "/anggota/rahma.jpg",
+  },
 ];

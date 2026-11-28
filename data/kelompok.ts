@@ -7,7 +7,7 @@
 export type StatusTahap = "selesai" | "berjalan" | "akan";
 
 export const kelompok = {
-  nama: "Jentara Sena",
+  nama: "Jentarasena",
   program: "PLK UNY Mengabdi",
   periode: "Semester Genap 2026/2027",
   universitas: "Universitas Negeri Yogyakarta",
@@ -17,7 +17,7 @@ export const kelompok = {
   deskripsiSingkat:
     "Ruang kolaborasi dan pengabdian mahasiswa Universitas Negeri Yogyakarta yang mengedepankan kekuatan kebersamaan, kreativitas, dan inovasi untuk menghadirkan kontribusi nyata bagi masyarakat.",
   deskripsiPanjang:
-    "Jentara Sena merupakan kelompok pengabdian mahasiswa Universitas Negeri Yogyakarta yang hadir melalui semangat kekuatan, kebersamaan, dan kolaborasi untuk memberikan kontribusi nyata bagi masyarakat. Berbekal ide, kreativitas, serta kolaborasi lintas disiplin, kami berupaya menghadirkan kegiatan yang bermanfaat, inovatif, dan berkelanjutan, sekaligus mendokumentasikan setiap proses pengabdian sebagai bentuk keterbukaan dan refleksi bersama.",
+    "Jentarasena merupakan kelompok pengabdian mahasiswa Universitas Negeri Yogyakarta yang hadir melalui semangat kekuatan, kebersamaan, dan kolaborasi untuk memberikan kontribusi nyata bagi masyarakat. Berbekal ide, kreativitas, serta kolaborasi lintas disiplin, kami berupaya menghadirkan kegiatan yang bermanfaat, inovatif, dan berkelanjutan, sekaligus mendokumentasikan setiap proses pengabdian sebagai bentuk keterbukaan dan refleksi bersama.",
 
   makna: "Kekuatan dan kebersamaan.",
   // DRAF: sesuaikan dengan maksud pembuat logo

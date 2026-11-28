@@ -1,57 +1,25 @@
 import { Suspense } from "react";
+import { ambilData, judul, rupiah, tanggalPendek } from "@/lib/sheet";
 
 // Tampilkan status bayar per anggota? Ubah ke false untuk hanya menampilkan ringkasan total.
 const TAMPILKAN_PER_ANGGOTA = true;
 
-type DataKas = {
-  diperbarui: string;
-  nominal: number; // iuran per minggu per anggota
-  minggu: string[]; // contoh: "2026-11-27"
-  anggota: { nama: string; bayar: boolean[] }[];
-  pengeluaran: { tanggal: string; keterangan: string; kategori: string; nominal: number }[];
-};
-
-const rupiah = (n: number) => "Rp" + Math.round(n).toLocaleString("id-ID");
-
-const tanggalPendek = (s: string) =>
-  new Date(`${s}T00:00:00+07:00`).toLocaleDateString("id-ID", {
-    day: "numeric",
-    month: "short",
-    timeZone: "Asia/Jakarta",
-  });
-
 async function DataKasView() {
-  const url = process.env.KAS_API_URL;
-  if (!url) {
-    return (
-      <p className="mt-8 rounded-3xl bg-orange p-6 font-semibold">
-        Alamat Spreadsheet belum diatur (KAS_API_URL).
-      </p>
-    );
+  const hasil = await ambilData();
+  if (!hasil.ok) {
+    return <p className="mt-8 rounded-3xl bg-blush p-6 font-semibold">{hasil.pesan}</p>;
   }
+  const { kas, diperbarui } = hasil.data;
 
-  let kas: DataKas;
-  try {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error("gagal");
-    kas = await res.json();
-    if (!Array.isArray(kas.anggota) || !Array.isArray(kas.minggu)) throw new Error("format");
-  } catch {
-    return (
-      <p className="mt-8 rounded-3xl bg-blush p-6 font-semibold">
-        Data kas belum bisa dimuat. Coba lagi beberapa saat lagi.
-      </p>
-    );
-  }
+  // Hanya minggu yang sudah tiba (sampai hari ini, WIB) yang ditampilkan di tabel
+  const hariIni = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Jakarta" });
+  const idx = kas.minggu.map((m, i) => (m <= hariIni ? i : -1)).filter((i) => i >= 0);
 
-  const pengeluaranList = kas.pengeluaran ?? [];
   const jumlahBayar = kas.anggota.reduce((s, a) => s + a.bayar.filter(Boolean).length, 0);
   const masuk = jumlahBayar * kas.nominal;
-  const keluar = pengeluaranList.reduce((s, p) => s + Number(p.nominal || 0), 0);
-  const target = kas.anggota.length * kas.minggu.length * kas.nominal;
+  const keluar = kas.pengeluaran.reduce((s, p) => s + Number(p.nominal || 0), 0);
+  const target = kas.anggota.length * idx.length * kas.nominal;
   const persen = target > 0 ? Math.min(100, Math.round((masuk / target) * 100)) : 0;
-
-  const perMinggu = kas.minggu.map((_, i) => kas.anggota.filter((a) => a.bayar[i]).length);
 
   return (
     <>
@@ -75,7 +43,9 @@ async function DataKasView() {
           <span>
             Iuran {rupiah(kas.nominal)} per anggota per minggu · {kas.anggota.length} anggota
           </span>
-          <span>{persen}% dari target {rupiah(target)}</span>
+          <span>
+            {persen}% dari target sampai hari ini ({rupiah(target)})
+          </span>
         </div>
         <div className="mt-2 h-3 overflow-hidden rounded-full bg-butter">
           <div className="h-full rounded-full bg-pistachio" style={{ width: `${persen}%` }} />
@@ -88,9 +58,9 @@ async function DataKasView() {
           <thead className="bg-sky">
             <tr>
               {TAMPILKAN_PER_ANGGOTA && <th className="p-3">Nama</th>}
-              {kas.minggu.map((m) => (
-                <th key={m} className="p-3 text-center whitespace-nowrap">
-                  {tanggalPendek(m)}
+              {idx.map((i) => (
+                <th key={i} className="p-3 text-center whitespace-nowrap">
+                  {tanggalPendek(kas.minggu[i])}
                 </th>
               ))}
             </tr>
@@ -99,10 +69,10 @@ async function DataKasView() {
             {TAMPILKAN_PER_ANGGOTA &&
               kas.anggota.map((a) => (
                 <tr key={a.nama} className="border-t border-sky">
-                  <td className="p-3 font-medium">{a.nama}</td>
-                  {kas.minggu.map((m, i) => (
+                  <td className="p-3 font-medium">{judul(a.nama)}</td>
+                  {idx.map((i) => (
                     <td
-                      key={m}
+                      key={i}
                       className={`p-3 text-center font-bold ${a.bayar[i] ? "text-pistachio" : "text-ocean/30"}`}
                     >
                       {a.bayar[i] ? "✓" : "–"}
@@ -112,9 +82,9 @@ async function DataKasView() {
               ))}
             <tr className="border-t-2 border-ocean bg-butter font-semibold">
               {TAMPILKAN_PER_ANGGOTA && <td className="p-3">Sudah bayar</td>}
-              {perMinggu.map((n, i) => (
+              {idx.map((i) => (
                 <td key={i} className="p-3 text-center">
-                  {n}/{kas.anggota.length}
+                  {kas.anggota.filter((a) => a.bayar[i]).length}/{kas.anggota.length}
                 </td>
               ))}
             </tr>
@@ -123,7 +93,7 @@ async function DataKasView() {
       </div>
 
       <h2 className="font-display mt-10 text-2xl font-bold">Pengeluaran</h2>
-      {pengeluaranList.length === 0 ? (
+      {kas.pengeluaran.length === 0 ? (
         <p className="mt-3 text-sm">Belum ada pengeluaran tercatat.</p>
       ) : (
         <div className="mt-4 overflow-x-auto rounded-3xl border-2 border-ocean bg-white">
@@ -137,7 +107,7 @@ async function DataKasView() {
               </tr>
             </thead>
             <tbody>
-              {pengeluaranList
+              {kas.pengeluaran
                 .slice()
                 .reverse()
                 .map((p, i) => (
@@ -155,7 +125,7 @@ async function DataKasView() {
 
       <p className="mt-4 text-xs">
         Data diambil langsung dari Google Spreadsheet pada{" "}
-        {new Date(kas.diperbarui).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })} WIB.
+        {new Date(diperbarui).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })} WIB.
       </p>
     </>
   );

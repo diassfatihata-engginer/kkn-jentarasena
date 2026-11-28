@@ -8,6 +8,7 @@ const menu = [
   { href: "/anggota", label: "Anggota" },
   { href: "/proker", label: "Proker" },
   { href: "/dokumentasi", label: "Dokumentasi" },
+  { href: "/progres", label: "Progres" },
   { href: "/keuangan", label: "Keuangan" },
 ];
 
