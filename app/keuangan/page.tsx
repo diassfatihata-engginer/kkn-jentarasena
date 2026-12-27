@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { ambilData, judul, rupiah, tanggalPendek } from "@/lib/sheet";
 
 // Tampilkan status bayar per anggota? Ubah ke false untuk hanya menampilkan ringkasan total.
@@ -141,6 +142,12 @@ export default function KeuanganPage() {
       <Suspense fallback={<p className="mt-8">Memuat data kas...</p>}>
         <DataKasView />
       </Suspense>
+      <p className="mt-12 text-sm">
+        Bendahara?{" "}
+        <Link href="/admin/kas" className="font-semibold underline">
+          Kelola kas
+        </Link>
+      </p>
     </main>
   );
 }

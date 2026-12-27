@@ -87,7 +87,8 @@ export const tanggalPanjang = (s: string) =>
     timeZone: "Asia/Jakarta",
   });
 
-export const rupiah = (n: number) => "Rp" + Math.round(n).toLocaleString("id-ID");
+export const rupiah = (n: number) =>
+  (n < 0 ? "-Rp" : "Rp") + Math.abs(Math.round(n)).toLocaleString("id-ID");
 
 export const urlFoto = (id: string, lebar = 800) =>
   `https://drive.google.com/thumbnail?id=${id}&sz=w${lebar}`;
