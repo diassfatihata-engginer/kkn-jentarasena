@@ -72,7 +72,7 @@ export default function FormIuran({ kas, hariIni, kirim, selesai }: { kas: Kas; 
         ))}
       </ul>
       <Info hasil={info} />
-      <button type="button" onClick={simpan} disabled={sibuk || jumlah === 0} className="tombol mt-5 bg-biru text-kertas">
+      <button type="button" onClick={simpan} disabled={sibuk || jumlah === 0} className="tombol mt-5 bg-biru text-white">
         {sibuk ? "Menyimpan..." : jumlah ? `Simpan ${jumlah} iuran` : "Simpan iuran"}
       </button>
     </section>

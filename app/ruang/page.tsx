@@ -32,6 +32,8 @@ async function Isi({ searchParams }: { searchParams: Promise<{ tab?: string }> }
       jam={(r.jam as { target: number; anggota: JamAnggota[] })}
       proker={publik.proker}
       posting={publik.posting}
+      karya={publik.karya}
+      versi={Number(r.versi ?? 0)}
       cloudinary={adaCloudinary()}
       hariIni={hariIni()}
     />

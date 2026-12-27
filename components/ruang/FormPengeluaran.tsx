@@ -57,7 +57,7 @@ export default function FormPengeluaran({ hariIni, kirim, selesai }: { hariIni: 
         </select>
       </label>
       <div className="sm:col-span-2">
-        <button disabled={sibuk} className="tombol bg-biru text-kertas">
+        <button disabled={sibuk} className="tombol bg-biru text-white">
           {sibuk ? "Menyimpan..." : "Simpan pengeluaran"}
         </button>
         <Info hasil={info} />

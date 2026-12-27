@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Anggota } from "@/data/anggota";
-import { gayaKartu, KartuBelakang, KartuDepan } from "@/components/KartuAnggota";
+import tali from "@/components/aset/tali.png";
+import { KartuBelakang, KartuDepan } from "@/components/KartuAnggota";
 
 const JANGKAR = -40; // titik gantung di atas panel (px)
 
@@ -61,9 +62,14 @@ function Gantungan({ a, ke }: { a: Anggota; ke: number }) {
   const lepas = () => (gerak.current.seret = false);
 
   return (
-    <div ref={panel} className="relative h-[33rem] overflow-hidden rounded-3xl bg-kertas select-none">
+    <div ref={panel} className="relative h-[36rem] overflow-hidden rounded-3xl bg-mentega select-none">
       <div ref={ayun} className="absolute inset-x-0 mx-auto w-60" style={{ top: JANGKAR, transformOrigin: "50% 0" }}>
-        <div className={`mx-auto h-36 w-7 ${gayaKartu(ke).kelas}`} />
+        {/* Dua sisi tali lanyard navy yang bertemu di pengait */}
+        <div className="relative mx-auto h-40 w-8" aria-hidden="true">
+          {[13, -13].map((s) => (
+            <div key={s} className="absolute bottom-0 left-0 h-72 w-8 origin-bottom" style={{ rotate: `${s}deg`, backgroundImage: `url(${tali.src})`, backgroundSize: "32px auto", backgroundPosition: "bottom" }} />
+          ))}
+        </div>
         <div className="relative z-10 mx-auto -mt-1 h-6 w-10 rounded-md bg-tinta" />
         <button
           type="button"
@@ -120,7 +126,7 @@ export default function Lanyard({ anggota }: { anggota: Anggota[] }) {
                 setKe(i);
                 if (innerWidth < 1024) atas.current?.scrollIntoView({ behavior: "smooth" });
               }}
-              className={`block w-full cursor-pointer rounded-[7%/5%] transition-transform duration-300 hover:-translate-y-2 hover:rotate-1 ${ke === i ? "outline-4 outline-offset-4 outline-tinta" : ""}`}
+              className={`block w-full cursor-pointer rounded-[5%/3.2%] transition-transform duration-300 hover:-translate-y-2 hover:rotate-1 ${ke === i ? "outline-4 outline-offset-4 outline-kunyit" : ""}`}
             >
               <KartuDepan a={a} ke={i} />
             </button>

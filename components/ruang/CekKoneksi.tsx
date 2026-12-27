@@ -42,7 +42,7 @@ export default function CekKoneksi({ cloudinary }: { cloudinary: boolean }) {
           setHasil(await kirim({ aksi: "cek" }));
           setSibuk(false);
         }}
-        className="tombol mt-6 bg-biru text-kertas"
+        className="tombol mt-6 bg-biru text-white"
       >
         {sibuk ? "Memeriksa..." : "Periksa Spreadsheet dan Drive"}
       </button>

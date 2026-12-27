@@ -7,12 +7,12 @@ import Motif, { type NamaMotif } from "@/components/Motif";
 import { gayaFoto } from "@/lib/fokusFoto";
 
 const motif: { nama: NamaMotif; kelas: string }[] = [
-  { nama: "matahari", kelas: "bg-tinta text-kunyit" },
-  { nama: "rumah", kelas: "bg-jambon text-kertas" },
-  { nama: "sawah", kelas: "bg-sawah text-kertas" },
-  { nama: "bintang", kelas: "bg-kunyit text-kertas" },
-  { nama: "padi", kelas: "bg-kertas text-sawah" },
-  { nama: "gunung", kelas: "bg-kunyit text-kertas" },
+  { nama: "percik", kelas: "bg-tinta text-mentega" },
+  { nama: "bunga", kelas: "bg-mentega text-jambon" },
+  { nama: "kompas", kelas: "bg-biru text-[#f2603c]" },
+  { nama: "semanggi", kelas: "bg-kunyit text-sawah" },
+  { nama: "tangga", kelas: "bg-jambon text-tinta" },
+  { nama: "panah", kelas: "bg-sawah text-mentega" },
 ];
 // Urutan susunan 4 kolom: huruf m = motif, a = anggota
 const pola = "amaaaamammaamaam";
@@ -43,7 +43,7 @@ export default function Mozaik({ anggota }: { anggota: Anggota[] }) {
           if (p.jenis === "m") {
             return (
               <div key={i} style={tunda} className={`tempel aspect-square overflow-hidden ${p.m.kelas}`}>
-                <Motif nama={p.m.nama} className={`size-full ${p.m.nama === "sawah" ? "" : "p-[12%]"}`} />
+                <Motif nama={p.m.nama} className={`size-full ${p.m.nama === "kompas" || p.m.nama === "tangga" ? "" : "p-[12%]"}`} />
               </div>
             );
           }

@@ -20,9 +20,6 @@ export const kelompok = {
     "Jentarasena merupakan kelompok pengabdian mahasiswa Universitas Negeri Yogyakarta yang hadir melalui semangat kekuatan, kebersamaan, dan kolaborasi untuk memberikan kontribusi nyata bagi masyarakat. Berbekal ide, kreativitas, serta kolaborasi lintas disiplin, kami berupaya menghadirkan kegiatan yang bermanfaat, inovatif, dan berkelanjutan, sekaligus mendokumentasikan setiap proses pengabdian sebagai bentuk keterbukaan dan refleksi bersama.",
 
   makna: "Kekuatan dan kebersamaan.",
-  // DRAF: sesuaikan dengan maksud pembuat logo
-  maknaLogo:
-    "Logo sementara menampilkan sosok-sosok yang bergandengan di antara matahari, rumah, dan sawah, melambangkan kebersamaan warga dan alam desa.",
 
   visi:
     "Menjadi kelompok pengabdian yang berdaya melalui kebersamaan, kreativitas, dan inovasi dalam menghadirkan kontribusi berkelanjutan bagi masyarakat.",
@@ -63,8 +60,8 @@ export const kelompok = {
     { angka: "Fleksibel", label: "Waktu senggang", ket: "Menyesuaikan agenda kelompok dan warga" },
   ],
 
-  // Isi dengan nama lokasi setelah ditentukan, contoh: "Padukuhan X, Kalurahan Y, Kapanewon Z, Kabupaten Bantul"
-  lokasi: null as string | null,
+  // Diambil dari desain rompi. Lengkapi atau ubah di sini, contoh: "Padukuhan X, Kalurahan Y, Kapanewon Z, Kabupaten Bantul"
+  lokasi: "Desa Gersik" as string | null,
 
   // Isi dengan username Instagram tanpa @ bila sudah ada, contoh: "jentarasena.mengabdi"
   instagram: "" as string,

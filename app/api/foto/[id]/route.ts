@@ -7,7 +7,8 @@ export const maxDuration = 60;
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!/^[-\w]{20,100}$/.test(id)) return new Response("Foto tidak ditemukan", { status: 404 });
-  const lebar = new URL(req.url).searchParams.get("w") === "1600" ? 1600 : 800;
+  const diminta = Number(new URL(req.url).searchParams.get("w"));
+  const lebar = [1600, 2600].includes(diminta) ? diminta : 800;
 
   const kirim = (isi: ArrayBuffer | Uint8Array<ArrayBuffer>, mime: string) =>
     new Response(isi, {

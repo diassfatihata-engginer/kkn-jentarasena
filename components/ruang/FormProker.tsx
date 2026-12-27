@@ -62,7 +62,7 @@ export default function FormProker({ proker, hariIni, selesai }: { proker: Proke
         <legend className="font-bold">Status</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {(["Perencanaan", "Berjalan", "Selesai"] as const).map((s) => (
-            <label key={s} className={`tombol cursor-pointer px-4 focus-within:outline-3 focus-within:outline-biru ${status === s ? "bg-tinta text-kertas" : "bg-kertas"}`}>
+            <label key={s} className={`tombol cursor-pointer px-4 focus-within:outline-3 focus-within:outline-biru ${status === s ? "bg-tinta text-white" : "bg-kertas"}`}>
               <input type="radio" name="status" checked={status === s} onChange={() => setStatus(s)} className="sr-only" />
               {s}
             </label>
@@ -82,7 +82,7 @@ export default function FormProker({ proker, hariIni, selesai }: { proker: Proke
         <input maxLength={60} value={oleh} onChange={(e) => setOleh(e.target.value)} placeholder="Dwi" className="isian" />
       </label>
       <div className="sm:col-span-2">
-        <button disabled={sibuk || !nama} className="tombol bg-biru text-kertas">
+        <button disabled={sibuk || !nama} className="tombol bg-biru text-white">
           {sibuk ? "Menyimpan..." : "Simpan perkembangan"}
         </button>
         <Info hasil={info} />

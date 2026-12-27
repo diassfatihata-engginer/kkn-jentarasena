@@ -1,12 +1,25 @@
 import type { Bagian } from "@/components/Logo";
 
-// Makna tiap bagian logo. Teks ini draf, sesuaikan dengan maksud pembuat logo.
+// Filosofi logo, dari panduan desain kelompok
 export const maknaLogo: { bagian: Bagian; judul: string; isi: string }[] = [
-  { bagian: "orang", judul: "Dua sosok menari", isi: "Mahasiswa dan warga yang bergerak bersama. Yang besar mengajak, yang kecil ikut tumbuh." },
-  { bagian: "matahari", judul: "Matahari dan burung", isi: "Semangat yang datang setiap akhir pekan, dan kabar baik yang dibawa ke mana-mana." },
-  { bagian: "rumah", judul: "Rumah", isi: "Desa yang menerima kami, tempat semua kegiatan bermula." },
-  { bagian: "sawah", judul: "Petak sawah", isi: "Kerja yang berlapis-lapis. Setiap alur digarap pelan sampai siap ditanami." },
-  { bagian: "padi", judul: "Rumpun daun", isi: "Program yang tetap hidup dan diteruskan warga setelah kami pulang." },
-  { bagian: "gunung", judul: "Dua gunung", isi: "Lanskap Yogyakarta, sekaligus pengingat untuk tetap teguh." },
-  { bagian: "bintang", judul: "Bintang", isi: "Ide dari lima program studi yang saling menerangi." },
+  {
+    bagian: "pohon",
+    judul: "Pohon",
+    isi: "Melambangkan pertumbuhan dan kebersamaan antara masyarakat desa dan mahasiswa PLK. Dua kepala menggambarkan hubungan yang saling terhubung, bekerja sama, dan bertukar gagasan.",
+  },
+  {
+    bagian: "buku",
+    judul: "Buku",
+    isi: "Melambangkan ilmu pengetahuan, pembelajaran, dan proses berbagi wawasan. Mahasiswa belajar dari masyarakat, sekaligus berbagi ilmu dan pengalaman untuk manfaat bersama.",
+  },
+  {
+    bagian: "bata",
+    judul: "Batu bata",
+    isi: "Melambangkan proses membangun desa secara bertahap. Setiap bata adalah kontribusi, kerja sama, dan langkah kecil yang disusun bersama menuju perubahan yang berkelanjutan.",
+  },
+  {
+    bagian: "matahari",
+    judul: "Matahari",
+    isi: "Melambangkan harapan baru, semangat baru, dan optimisme, agar setiap program membawa cahaya serta perubahan baik bagi masyarakat.",
+  },
 ];

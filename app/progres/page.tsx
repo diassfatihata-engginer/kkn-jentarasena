@@ -19,7 +19,7 @@ async function Isi() {
       <dl className="grid grid-cols-3 overflow-hidden rounded-3xl">
         {[
           ["Direncanakan", jumlah("Perencanaan"), "bg-kunyit"],
-          ["Berjalan", jumlah("Berjalan"), "bg-biru text-kertas"],
+          ["Berjalan", jumlah("Berjalan"), "bg-biru text-white"],
           ["Selesai", jumlah("Selesai"), "bg-sawah"],
         ].map(([label, n, kelas]) => (
           <div key={label} className={`flex flex-col-reverse p-4 sm:p-7 ${kelas}`}>
@@ -66,7 +66,7 @@ async function Isi() {
 export default function ProgresPage() {
   return (
     <main>
-      <KepalaHalaman judul="Sudah sampai mana" warna="kunyit" motif="gunung">
+      <KepalaHalaman judul="Sudah sampai mana" motif="tangga" warnaMotif="text-langit">
         Kabar terbaru setiap program kerja, langsung dari kami yang mengerjakannya.
       </KepalaHalaman>
       <div className="wadah pt-14">

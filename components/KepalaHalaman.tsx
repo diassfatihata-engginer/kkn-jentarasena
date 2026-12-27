@@ -1,34 +1,31 @@
 import Motif, { type NamaMotif } from "@/components/Motif";
+import Logo, { type Bagian } from "@/components/Logo";
+import Hiasan from "@/components/Hiasan";
 
-export type Warna = "biru" | "jambon" | "kunyit" | "sawah";
-
-export const latarWarna: Record<Warna, string> = {
-  biru: "bg-biru text-kertas",
-  jambon: "bg-jambon text-tinta",
-  kunyit: "bg-kunyit text-tinta",
-  sawah: "bg-sawah text-tinta",
-};
-
-// Kepala setiap halaman: satu warna logo dan satu gambar guntingan
+// Kepala setiap halaman: latar navy, judul berhuruf awal tulisan tangan, dan satu keping logo atau motif
 export default function KepalaHalaman({
   judul,
-  warna,
   motif,
+  keping,
+  warnaMotif = "text-jambon",
   children,
 }: {
   judul: string;
-  warna: Warna;
-  motif: NamaMotif;
+  motif?: NamaMotif;
+  keping?: Bagian;
+  warnaMotif?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <header className={`overflow-hidden ${latarWarna[warna]}`}>
-      <div className="wadah grid items-stretch gap-6 sm:grid-cols-[1fr_auto]">
-        <div className="py-12 md:py-20">
-          <h1 className="judul-besar">{judul}</h1>
-          {children && <div className="mt-5 max-w-xl text-lg leading-relaxed md:text-xl">{children}</div>}
+    <header className="aura overflow-hidden text-white">
+      <Hiasan />
+      <div className="wadah grid items-center gap-10 py-16 sm:grid-cols-[1fr_auto] md:py-24">
+        <div>
+          <h1 className="judul-besar aksara pt-6 text-mentega">{judul}</h1>
+          {children && <div className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">{children}</div>}
         </div>
-        <Motif nama={motif} className="hidden size-56 self-end text-kertas sm:block lg:size-80" />
+        {keping && <Logo hanya={keping} className="hidden size-44 sm:block lg:mr-16 lg:size-64" />}
+        {motif && <Motif nama={motif} className={`hidden size-44 sm:block lg:mr-16 lg:size-64 ${warnaMotif}`} />}
       </div>
     </header>
   );

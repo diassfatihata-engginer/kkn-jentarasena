@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { revalidateTag } from "next/cache";
 import { kirimSkrip, TAG } from "@/lib/skrip";
+import { isianKarya, type RuangKarya } from "@/lib/karya";
 import { hapusFoto, izinUnggah, milikSendiri } from "@/lib/cloudinary";
 
 export const maxDuration = 60;
@@ -48,6 +49,31 @@ export async function POST(req: Request) {
     }
     case "hapusPosting": {
       hasil = await kirim({ foto: teks(b.foto, 400) });
+      if (hasil.ok && Array.isArray(hasil.foto)) await Promise.all(hasil.foto.map((f) => hapusFoto(String(f))));
+      break;
+    }
+    case "simpanKarya": {
+      const ruang = String(b.ruang) as RuangKarya;
+      if (!(ruang in isianKarya)) return tolak("Ruang tidak dikenal.");
+      if (!teks(b.judul, 1)) return tolak("Judul wajib diisi.");
+      const gambar = (Array.isArray(b.gambar) ? b.gambar : []).map(String).slice(0, 10);
+      if (!gambar.every((f) => ID_DRIVE.test(f) || milikSendiri(f))) return tolak("Gambar tidak valid.");
+      hasil = await kirim({
+        id: teks(b.id, 20),
+        ruang,
+        golongan: teks(b.golongan, 60),
+        judul: teks(b.judul, 120),
+        isi: teks(b.isi, 6000),
+        tambahan: teks(b.tambahan, 6000),
+        gambar,
+        status: teks(b.status, 40),
+        oleh: teks(b.oleh, 60),
+      });
+      if (hasil.ok && Array.isArray(hasil.foto)) await Promise.all(hasil.foto.map((f) => hapusFoto(String(f))));
+      break;
+    }
+    case "hapusKarya": {
+      hasil = await kirim({ id: teks(b.id, 20) });
       if (hasil.ok && Array.isArray(hasil.foto)) await Promise.all(hasil.foto.map((f) => hapusFoto(String(f))));
       break;
     }

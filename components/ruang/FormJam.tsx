@@ -92,7 +92,7 @@ export default function FormJam({
         <p>
           Tiap anggota yang hadir mendapat <strong>{jam(durasi)} jam</strong>.
         </p>
-        <button disabled={sibuk || hadir.length === 0 || durasi === 0} className="tombol mt-3 bg-biru text-kertas">
+        <button disabled={sibuk || hadir.length === 0 || durasi === 0} className="tombol mt-3 bg-biru text-white">
           {sibuk ? "Menyimpan..." : "Simpan jam"}
         </button>
         <Info hasil={info} />

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Logo from "@/components/Logo";
 
-// Logo besar di beranda: miring mengikuti kursor, dan sosoknya melompat saat disentuh
+// Logo besar di beranda: miring mengikuti kursor, dan logonya melompat saat disentuh
 export default function LogoInteraktif() {
   const papan = useRef<HTMLButtonElement>(null);
   const [lompat, setLompat] = useState(false);
@@ -22,14 +22,14 @@ export default function LogoInteraktif() {
       <button
         ref={papan}
         type="button"
-        aria-label="Buat sosok di logo melompat"
+        aria-label="Buat logo melompat"
         onPointerMove={miring}
         onPointerLeave={() => papan.current && (papan.current.style.transform = "")}
         onClick={() => {
           setLompat(false);
           requestAnimationFrame(() => setLompat(true));
         }}
-        onAnimationEnd={(e) => e.animationName === "lompat" && (e.target as Element).classList.contains("penari-1") && setLompat(false)}
+        onAnimationEnd={(e) => e.animationName === "lompat" && (e.target as Element).classList.contains("keping-matahari") && setLompat(false)}
         className={`block w-full cursor-pointer rounded-[30%] transition-transform duration-300 ease-out ${lompat ? "lompat" : ""}`}
       >
         <Logo hidup className="w-full" />

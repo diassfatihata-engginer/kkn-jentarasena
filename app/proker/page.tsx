@@ -32,7 +32,7 @@ async function Isi() {
 export default function ProkerPage() {
   return (
     <main>
-      <KepalaHalaman judul="Apa yang kami kerjakan" warna="sawah" motif="padi">
+      <KepalaHalaman judul="Apa yang kami kerjakan" motif="percik" warnaMotif="text-kunyit">
         Semua program masih bisa menyesuaikan hasil observasi dan kebutuhan warga di lokasi pengabdian.
       </KepalaHalaman>
       <div className="wadah">

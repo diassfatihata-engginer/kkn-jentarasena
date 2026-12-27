@@ -64,7 +64,7 @@ function Jendela({ p, tutup }: { p: Posting; tutup: () => void }) {
               <button type="button" onClick={() => geser(ke - 1)} disabled={ke === 0} className="tombol min-h-10 bg-kertas px-4">
                 Sebelumnya
               </button>
-              <span className="rounded-lg bg-tinta px-2 py-1 text-sm font-bold text-kertas tabular-nums">
+              <span className="rounded-lg bg-tinta px-2 py-1 text-sm font-bold text-white tabular-nums">
                 {ke + 1}/{p.foto.length}
               </span>
               <button type="button" onClick={() => geser(ke + 1)} disabled={ke === p.foto.length - 1} className="tombol min-h-10 bg-kertas px-4">
@@ -126,7 +126,7 @@ export default function Galeri({ posting, saring = true }: { posting: Posting[];
               type="button"
               aria-pressed={proker === d}
               onClick={() => setProker(d)}
-              className={`tombol min-h-11 shrink-0 px-4 ${proker === d ? "bg-tinta text-kertas" : "bg-kertas"}`}
+              className={`tombol min-h-11 shrink-0 px-4 ${proker === d ? "bg-tinta text-white" : "bg-kertas"}`}
             >
               {d || "Semua"}
             </button>
@@ -149,9 +149,9 @@ export default function Galeri({ posting, saring = true }: { posting: Posting[];
                 className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               {p.foto.length > 1 && (
-                <span className="absolute top-2 right-2 rounded-md bg-tinta px-1.5 text-xs font-bold text-kertas">{p.foto.length} foto</span>
+                <span className="absolute top-2 right-2 rounded-md bg-tinta px-1.5 text-xs font-bold text-white">{p.foto.length} foto</span>
               )}
-              <span className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-tinta px-4 py-3 text-left font-bold text-kertas transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 sm:block">
+              <span className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-tinta px-4 py-3 text-left font-bold text-white transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 sm:block">
                 {p.judul || tanggalPanjang(p.tanggal)}
               </span>
             </button>

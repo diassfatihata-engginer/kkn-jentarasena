@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Tentang" };
 export default function TentangPage() {
   return (
     <main>
-      <KepalaHalaman judul={kelompok.makna} warna="jambon" motif="bintang">
+      <KepalaHalaman judul={kelompok.makna} motif="bunga">
         Itulah makna nama {kelompok.nama}, kelompok pengabdian mahasiswa {kelompok.universitas}.
       </KepalaHalaman>
 
@@ -18,7 +18,7 @@ export default function TentangPage() {
         <Logo hidup className="w-56 md:w-full" />
       </section>
 
-      <section className="mt-20 bg-biru py-16 text-kertas">
+      <section className="mt-20 bg-biru py-16 text-white">
         <div className="wadah grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className="judul-bagian">Visi</h2>

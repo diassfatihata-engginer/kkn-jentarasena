@@ -3,53 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Info, kirim, type Hasil } from "@/components/ruang/bersama";
+import { unggahSatu, type Cloudinary } from "@/components/ruang/unggah";
 
 type Item = { id: string; file: File; preview: string; alamat?: string };
-
-// Foto dari HP dikecilkan (maksimal 1600 px) supaya cepat diunggah
-async function kecilkan(file: File): Promise<Blob> {
-  let gambar: ImageBitmap;
-  try {
-    gambar = await createImageBitmap(file, { imageOrientation: "from-image" });
-  } catch {
-    throw new Error(`${file.name}: format tidak didukung browser ini. Ubah ke JPG dulu (foto iPhone biasanya HEIC).`);
-  }
-  const skala = Math.min(1, 1600 / Math.max(gambar.width, gambar.height));
-  const kanvas = document.createElement("canvas");
-  kanvas.width = Math.round(gambar.width * skala);
-  kanvas.height = Math.round(gambar.height * skala);
-  const ctx = kanvas.getContext("2d")!;
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, kanvas.width, kanvas.height);
-  ctx.drawImage(gambar, 0, 0, kanvas.width, kanvas.height);
-  gambar.close();
-  return new Promise((ya, tidak) => kanvas.toBlob((b) => (b ? ya(b) : tidak(new Error("Foto gagal diproses."))), "image/jpeg", 0.84));
-}
-
-const keBase64 = (b: Blob) =>
-  new Promise<string>((ya, tidak) => {
-    const r = new FileReader();
-    r.onload = () => ya(String(r.result).split(",")[1]);
-    r.onerror = () => tidak(new Error("Foto gagal dibaca."));
-    r.readAsDataURL(b);
-  });
-
-type Cloudinary = { url: string; isi: Record<string, string> } | null;
-
-async function unggahSatu(it: Item, cl: Cloudinary): Promise<string> {
-  const blob = await kecilkan(it.file);
-  if (cl) {
-    const f = new FormData();
-    f.append("file", blob, "foto.jpg");
-    Object.entries(cl.isi).forEach(([k, v]) => f.append(k, v));
-    const h = await (await fetch(cl.url, { method: "POST", body: f })).json();
-    if (!h.secure_url) throw new Error(`Cloudinary menolak foto: ${h.error?.message ?? "periksa CLOUDINARY_URL"}`);
-    return h.secure_url;
-  }
-  const h = await kirim({ aksi: "fotoDrive", dataBase64: await keBase64(blob), namaFile: it.file.name.replace(/\.[^.]+$/, "") + ".jpg" });
-  if (!h.ok) throw new Error(h.pesan ?? "Foto gagal diunggah.");
-  return String(h.foto);
-}
 
 // Satu posting berisi sampai 10 foto dan satu caption, seperti Instagram
 export default function FormFoto({ proker, hariIni, selesai }: { proker: string[]; hariIni: string; selesai: () => void }) {
@@ -78,7 +34,7 @@ export default function FormFoto({ proker, hariIni, selesai }: { proker: string[
       const alamat: string[] = [];
       for (const [i, it] of items.entries()) {
         setLangkah(`Mengunggah foto ${i + 1} dari ${items.length}...`);
-        const a = it.alamat ?? (await unggahSatu(it, izin.cloudinary as Cloudinary));
+        const a = it.alamat ?? (await unggahSatu(it.file, izin.cloudinary as Cloudinary));
         // Foto yang sudah terunggah diingat, jadi tidak dikirim ulang kalau foto berikutnya gagal
         setItems((l) => l.map((x) => (x.id === it.id ? { ...x, alamat: a } : x)));
         alamat.push(a);
@@ -164,7 +120,7 @@ export default function FormFoto({ proker, hariIni, selesai }: { proker: string[
           </select>
         </label>
         <div>
-          <button disabled={Boolean(langkah) || items.length === 0} className="tombol bg-biru text-kertas">
+          <button disabled={Boolean(langkah) || items.length === 0} className="tombol bg-biru text-white">
             {langkah || "Terbitkan"}
           </button>
           <Info hasil={info} />

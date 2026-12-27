@@ -13,9 +13,11 @@ import FormProker from "@/components/ruang/FormProker";
 import FormFoto from "@/components/ruang/FormFoto";
 import DaftarPosting from "@/components/ruang/DaftarPosting";
 import FormJam from "@/components/ruang/FormJam";
+import FormKarya from "@/components/ruang/FormKarya";
+import type { Karya } from "@/lib/karya";
 import CekKoneksi from "@/components/ruang/CekKoneksi";
 
-const TAB = { kas: "Kas", proker: "Progres program", foto: "Foto", jam: "Jam", cek: "Cek koneksi" };
+const TAB = { kas: "Kas", proker: "Progres program", karya: "Karya prodi", foto: "Foto", jam: "Jam", cek: "Cek koneksi" };
 type Tab = keyof typeof TAB;
 
 export default function PanelRuang(props: {
@@ -25,6 +27,8 @@ export default function PanelRuang(props: {
   jam: { target: number; anggota: JamAnggota[] };
   proker: Proker[];
   posting: Posting[];
+  karya: Karya[];
+  versi: number;
   cloudinary: boolean;
   hariIni: string;
 }) {
@@ -48,7 +52,7 @@ export default function PanelRuang(props: {
       </p>
       <div role="tablist" aria-label="Isi ruang anggota" className="mt-6 flex flex-wrap gap-2">
         {(Object.keys(TAB) as Tab[]).map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`tombol px-4 ${tab === t ? "bg-tinta text-kertas" : "bg-kertas"}`}>
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`tombol px-4 ${tab === t ? "bg-tinta text-white" : "bg-kertas"}`}>
             {TAB[t]}
           </button>
         ))}
@@ -70,6 +74,12 @@ export default function PanelRuang(props: {
           </>
         )}
         {tab === "proker" && <FormProker proker={props.proker} hariIni={props.hariIni} selesai={segarkan} />}
+        {tab === "karya" &&
+          (props.versi < 7 ? (
+            <p className="rounded-xl bg-jambon px-4 py-3 font-semibold">Apps Script masih versi {props.versi}. Tempel kode versi 7, jalankan siapkan, lalu deploy versi baru.</p>
+          ) : (
+            <FormKarya karya={props.karya} selesai={segarkan} />
+          ))}
         {tab === "foto" && (
           <>
             <FormFoto proker={namaProker} hariIni={props.hariIni} selesai={segarkan} />
