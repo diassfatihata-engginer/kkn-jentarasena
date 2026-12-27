@@ -1,14 +1,19 @@
 @import "tailwindcss";
 
+/* Warna diambil langsung dari logo Jentarasena */
 @theme {
-  --color-ocean: #0a1680;
-  --color-sky: #93b2f8;
-  --color-butter: #fbedb0;
-  --color-orange: #f1b94c;
-  --color-blush: #f98093;
-  --color-pistachio: #699407;
-  --font-display: var(--font-bricolage), sans-serif;
-  --font-sans: var(--font-jakarta), sans-serif;
+  --color-tinta: #1b2559; /* teks */
+  --color-biru: #3d56b8; /* langit */
+  --color-jambon: #f88b9e; /* fajar */
+  --color-kunyit: #fcb42a; /* padi */
+  --color-sawah: #749e0a; /* sawah */
+  --color-kertas: #fff7dd; /* gambar guntingan */
+  --color-latar: #fffcf3; /* latar halaman */
+}
+
+@theme inline {
+  --font-display: var(--font-lilita), sans-serif;
+  --font-sans: var(--font-figtree), sans-serif;
 }
 
 :root {
@@ -16,6 +21,170 @@
 }
 
 body {
-  background: var(--color-butter);
-  color: var(--color-ocean);
+  background: var(--color-latar);
+  color: var(--color-tinta);
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-kunyit);
+  outline-offset: 3px;
+}
+
+@utility wadah {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility judul-besar {
+  font-family: var(--font-lilita), sans-serif;
+  font-size: clamp(2.75rem, 7.2vw, 5.75rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+@utility judul-bagian {
+  font-family: var(--font-lilita), sans-serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+@utility tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.9rem;
+  font-weight: 700;
+  transition: translate 0.15s;
+  &:active {
+    translate: 0 2px;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility isian {
+  display: block;
+  margin-top: 0.4rem;
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  border: 2px solid color-mix(in srgb, var(--color-tinta) 30%, transparent);
+  background: white;
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  font-weight: 500;
+  &:focus {
+    outline: none;
+    border-color: var(--color-biru);
+  }
+}
+
+/* Potongan mozaik di beranda tersusun satu kali saat halaman dibuka */
+@keyframes tempel {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: -8deg;
+  }
+}
+@keyframes putar {
+  to {
+    rotate: 360deg;
+  }
+}
+@utility tempel {
+  animation: tempel 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+}
+@utility putar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: putar 50s linear infinite;
+}
+
+/* Logo hidup */
+.logo-hidup :is(.surya, .burung, .penari, .kerlip, .rumpun) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.logo-hidup .surya {
+  animation: putar 40s linear infinite;
+}
+.logo-hidup .burung {
+  animation: melayang 3.4s ease-in-out infinite alternate;
+}
+.logo-hidup .burung-1 {
+  animation-delay: -1.6s;
+}
+.logo-hidup .penari {
+  transform-origin: 50% 100%;
+  animation: menari 2.6s ease-in-out infinite alternate;
+}
+.logo-hidup .penari-1 {
+  animation-duration: 1.9s;
+}
+.logo-hidup .rumpun {
+  transform-origin: 0% 100%;
+  animation: menari 4.5s ease-in-out infinite alternate;
+}
+.logo-hidup .kerlip {
+  animation: kerlip 2.4s ease-in-out infinite alternate;
+}
+.logo-hidup .kerlip-1 {
+  animation-delay: -1.2s;
+}
+.lompat .penari {
+  animation: lompat 0.55s cubic-bezier(0.3, 0.7, 0.4, 1) 2;
+}
+.lompat .penari-1 {
+  animation-delay: 0.12s;
+}
+@keyframes melayang {
+  to {
+    translate: 9px -7px;
+  }
+}
+@keyframes menari {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+@keyframes kerlip {
+  to {
+    scale: 0.8;
+    rotate: 14deg;
+  }
+}
+@keyframes lompat {
+  40% {
+    translate: 0 -26px;
+    rotate: 5deg;
+  }
+}
+
+/* Jendela foto */
+dialog::backdrop {
+  background: rgb(27 37 89 / 0.75);
+}
+dialog[open] {
+  animation: tempel 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

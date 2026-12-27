@@ -1,43 +1,74 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import Logo from "@/components/Logo";
 import { kelompok } from "@/data/kelompok";
 
 const menu = [
-  { href: "/", label: "Beranda" },
-  { href: "/tentang", label: "Tentang" },
-  { href: "/anggota", label: "Anggota" },
-  { href: "/proker", label: "Proker" },
-  { href: "/dokumentasi", label: "Dokumentasi" },
-  { href: "/progres", label: "Progres" },
-  { href: "/keuangan", label: "Keuangan" },
+  { href: "/tentang", label: "Tentang", garis: "bg-jambon" },
+  { href: "/anggota", label: "Anggota", garis: "bg-biru" },
+  { href: "/proker", label: "Proker", garis: "bg-sawah" },
+  { href: "/progres", label: "Progres", garis: "bg-kunyit" },
+  { href: "/dokumentasi", label: "Dokumentasi", garis: "bg-jambon" },
 ];
 
 export default function Navbar() {
+  const alamat = usePathname();
+  const [buka, setBuka] = useState(false);
+
+  useEffect(() => {
+    const tutup = (e: KeyboardEvent) => e.key === "Escape" && setBuka(false);
+    window.addEventListener("keydown", tutup);
+    return () => window.removeEventListener("keydown", tutup);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 bg-ocean text-butter">
-      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
-        <Link href="/" className="font-display flex items-center gap-3 text-xl font-bold">
-          <Image
-            src="/logo.png"
-            alt={`Logo ${kelompok.nama}`}
-            width={40}
-            height={40}
-            className="rounded-xl"
-            priority
-          />
-          <span>
-            {kelompok.nama}
-            <span className="ml-2 text-sm font-medium text-orange">UNY Mengabdi</span>
-          </span>
+    <header className="sticky top-0 z-50 bg-latar">
+      <nav aria-label="Menu utama" className="wadah flex flex-wrap items-center justify-between">
+        <Link href="/" onClick={() => setBuka(false)} className="font-display flex items-center gap-3 py-2.5 text-2xl">
+          <Logo className="size-12" />
+          {kelompok.nama}
         </Link>
-        <ul className="flex flex-wrap gap-4 text-sm font-medium">
-          {menu.map((m) => (
-            <li key={m.href}>
-              <Link href={m.href} className="hover:text-blush">
-                {m.label}
-              </Link>
-            </li>
-          ))}
+
+        <button
+          type="button"
+          onClick={() => setBuka(!buka)}
+          aria-expanded={buka}
+          aria-controls="menu"
+          className="min-h-11 rounded-xl bg-tinta px-4 font-bold text-kertas lg:hidden"
+        >
+          {buka ? "Tutup" : "Menu"}
+        </button>
+
+        <ul
+          id="menu"
+          className={`${buka ? "grid" : "hidden"} w-full grid-cols-2 gap-x-6 pb-4 font-semibold lg:flex lg:w-auto lg:gap-7 lg:pb-0`}
+        >
+          {menu.map((m) => {
+            const aktif = alamat.startsWith(m.href);
+            return (
+              <li key={m.href}>
+                <Link
+                  href={m.href}
+                  onClick={() => setBuka(false)}
+                  aria-current={aktif ? "page" : undefined}
+                  className="group block py-3 lg:pt-5 lg:pb-4"
+                >
+                  {m.label}
+                  <span
+                    className={`mt-0.5 block h-1.5 rounded-full ${m.garis} ${aktif ? "" : "opacity-0 group-hover:opacity-100"}`}
+                  />
+                </Link>
+              </li>
+            );
+          })}
+          <li className="col-span-2 mt-2 lg:mt-0 lg:self-center">
+            <Link href="/ruang" onClick={() => setBuka(false)} className="tombol min-h-11 w-full bg-tinta px-5 text-kertas lg:w-auto">
+              Ruang anggota
+            </Link>
+          </li>
         </ul>
       </nav>
     </header>

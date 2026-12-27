@@ -1,108 +1,80 @@
-import Image from "next/image";
+import type { Metadata } from "next";
 import { kelompok } from "@/data/kelompok";
-import type { StatusTahap } from "@/data/kelompok";
+import Logo from "@/components/Logo";
+import KepalaHalaman from "@/components/KepalaHalaman";
+import Tahapan from "@/components/Tahapan";
 
-const warnaTahap: Record<StatusTahap, string> = {
-  selesai: "bg-pistachio text-white",
-  berjalan: "bg-orange",
-  akan: "bg-sky",
-};
-const labelTahap: Record<StatusTahap, string> = {
-  selesai: "Selesai",
-  berjalan: "Berjalan",
-  akan: "Akan datang",
-};
+export const metadata: Metadata = { title: "Tentang" };
 
 export default function TentangPage() {
   return (
-    <main className="mx-auto max-w-5xl px-5 py-14">
-      <p className="inline-block rounded-full bg-orange px-4 py-1 text-sm font-semibold">Tentang Kami</p>
-      <h1 className="font-display mt-4 text-4xl font-extrabold md:text-6xl">{kelompok.nama}</h1>
-      <p className="mt-5 max-w-3xl text-lg">{kelompok.deskripsiPanjang}</p>
+    <main>
+      <KepalaHalaman judul={kelompok.makna} warna="jambon" motif="bintang">
+        Itulah makna nama {kelompok.nama}, kelompok pengabdian mahasiswa {kelompok.universitas}.
+      </KepalaHalaman>
 
-      {/* MAKNA NAMA & LOGO */}
-      <section className="mt-10 grid items-center gap-6 rounded-3xl bg-sky p-7 md:grid-cols-[auto_1fr]">
-        <Image src="/logo.png" alt={`Logo ${kelompok.nama}`} width={140} height={140} className="mx-auto" />
-        <div>
-          <h2 className="font-display text-2xl font-bold">Makna Nama</h2>
-          <p className="mt-2">{kelompok.makna}</p>
-          <h3 className="font-display mt-4 text-lg font-bold">Tentang Logo</h3>
-          <p className="mt-1 text-sm">{kelompok.maknaLogo}</p>
+      <section className="wadah grid items-center gap-10 pt-20 md:grid-cols-[1fr_18rem] lg:gap-20">
+        <p className="max-w-2xl text-xl leading-relaxed">{kelompok.deskripsiPanjang}</p>
+        <Logo hidup className="w-56 md:w-full" />
+      </section>
+
+      <section className="mt-20 bg-biru py-16 text-kertas">
+        <div className="wadah grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="judul-bagian">Visi</h2>
+            <p className="mt-4 text-xl leading-relaxed">{kelompok.visi}</p>
+          </div>
+          <div>
+            <h2 className="judul-bagian">Tema pengabdian</h2>
+            <p className="mt-4 text-xl leading-relaxed">{kelompok.tema}</p>
+          </div>
         </div>
       </section>
 
-      {/* VISI & TEMA */}
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <section className="rounded-3xl border-2 border-ocean bg-white p-7">
-          <h2 className="font-display text-2xl font-bold">Visi</h2>
-          <p className="mt-2">{kelompok.visi}</p>
-        </section>
-        <section className="rounded-3xl bg-pistachio p-7 text-white">
-          <h2 className="font-display text-2xl font-bold">Tema Pengabdian</h2>
-          <p className="mt-2">{kelompok.tema}</p>
-        </section>
-      </div>
+      <section className="wadah grid gap-6 pt-20 lg:grid-cols-[20rem_1fr] lg:gap-16">
+        <h2 className="judul-bagian">Misi</h2>
+        <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+          {kelompok.misi.map((m) => (
+            <li key={m.judul}>
+              <h3 className="font-display text-2xl leading-tight">{m.judul}</h3>
+              <p className="mt-2 leading-relaxed">{m.isi}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      {/* MISI */}
-      <h2 className="font-display mt-12 text-3xl font-extrabold">Misi</h2>
-      <ol className="mt-5 grid gap-4 md:grid-cols-2">
-        {kelompok.misi.map((m, i) => (
-          <li key={m.judul} className="flex gap-4 rounded-3xl border-2 border-ocean bg-white p-6">
-            <span className="font-display flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blush text-lg font-extrabold">
-              {i + 1}
-            </span>
-            <div>
-              <p className="font-display text-lg font-bold">{m.judul}</p>
-              <p className="mt-1 text-sm">{m.isi}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <section className="wadah pt-20">
+        <h2 className="judul-bagian">Tahapan kami</h2>
+        <Tahapan />
+      </section>
 
-      {/* SISTEM PELAKSANAAN */}
-      <h2 className="font-display mt-12 text-3xl font-extrabold">Sistem Pelaksanaan</h2>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {kelompok.sistem.map((s) => (
-          <div key={s.angka} className="rounded-3xl bg-butter p-6 ring-2 ring-ocean">
-            <p className="font-display text-2xl font-extrabold">{s.angka}</p>
-            <p className="mt-1 font-semibold">{s.label}</p>
-            <p className="mt-1 text-sm">{s.ket}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* TAHAPAN */}
-      <h2 className="font-display mt-12 text-3xl font-extrabold">Perjalanan Kami</h2>
-      <ol className="mt-5 space-y-3">
-        {kelompok.tahapan.map((t, i) => (
-          <li key={t.judul} className="flex items-start gap-4 rounded-3xl border-2 border-ocean bg-white p-5">
-            <span className="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ocean font-bold text-butter">
-              {i + 1}
-            </span>
-            <div className="flex-1">
-              <p className="font-display text-lg font-bold">{t.judul}</p>
-              <p className="text-sm">{t.ket}</p>
-            </div>
-            <span className={`rounded-full px-3 py-1 text-xs font-semibold ${warnaTahap[t.status]}`}>
-              {labelTahap[t.status]}
-            </span>
-          </li>
-        ))}
-      </ol>
-
-      {/* LUARAN */}
-      <h2 className="font-display mt-12 text-3xl font-extrabold">Luaran Kegiatan</h2>
-      <p className="mt-2 max-w-2xl text-sm">
-        Sesuai Pedoman Pelaksanaan Pembelajaran Luar Kampus UNY, berikut luaran yang akan kami susun dan
-        publikasikan bertahap di website ini.
-      </p>
-      <ul className="mt-5 flex flex-wrap gap-3">
-        {kelompok.luaran.map((l) => (
-          <li key={l} className="rounded-full bg-sky px-4 py-2 text-sm font-medium">
-            {l}
-          </li>
-        ))}
-      </ul>
+      <section className="wadah grid gap-14 pt-20 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <h2 className="judul-bagian">Cara kami membagi waktu</h2>
+          <dl className="mt-6">
+            {kelompok.sistem.map((s) => (
+              <div key={s.angka} className="border-t-2 border-tinta py-4">
+                <dt className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <span className="font-bold">{s.label}</span>
+                  <span className="font-display text-2xl">{s.angka}</span>
+                </dt>
+                <dd className="mt-1">{s.ket}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <h2 className="judul-bagian">Yang akan kami hasilkan</h2>
+          <p className="mt-6 leading-relaxed">
+            Sesuai Pedoman Pelaksanaan Pembelajaran Luar Kampus UNY. Hasilnya kami terbitkan bertahap di website ini.
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-jambon">
+            {kelompok.luaran.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </main>
   );
 }
